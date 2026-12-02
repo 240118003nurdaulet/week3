@@ -39,5 +39,15 @@ class TestService(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertTrue(body.strip())
 
+    def test_metrics_count_requests_by_route(self):
+        self.get("/healthz")
+        self.get("/no-such-page-42")
+        status, body = self.get("/metrics")
+        self.assertEqual(status, 200)
+        self.assertIn('http_requests_total{code="200",method="GET",route="/healthz"}', body)
+        self.assertIn('route="unmatched"', body)            # unknown paths share one label
+        self.assertNotIn("no-such-page-42", body)          # the raw URL never becomes a label
+        self.assertIn("http_request_duration_seconds_bucket", body)
+
     def test_notes_counts_three(self):
         self.assertEqual(self.get("/notes")[1], "3")
