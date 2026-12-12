@@ -4,7 +4,7 @@ kind: Deployment
 metadata:
   name: notes                        # 1. the service's name
 spec:
-  replicas: 2                        # 2. two copies: one may fail while the other serves
+  replicas: 3                        # 2. two copies: one may fail while the other serves
   selector:
     matchLabels:
       app: notes                     # 3. the label this Deployment owns
