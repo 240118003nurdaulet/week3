@@ -51,3 +51,5 @@ class TestService(unittest.TestCase):
 
     def test_notes_counts_three(self):
         self.assertEqual(self.get("/notes")[1], "3")
+    def test_exam_fails_on_purpose(self):
+        self.assertEqual(self.get("/notes")[1], "4")   # the service has 3 notes
